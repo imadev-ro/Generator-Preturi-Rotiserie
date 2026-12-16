@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
@@ -28,13 +29,16 @@ input {
     font-family: inherit;
 }
 
+button {
+    cursor: pointer;
+}
+
 .app {
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
     padding: 20px 16px 30px;
 }
-
 
 /* HEADER */
 
@@ -50,6 +54,7 @@ header {
 .logo {
     width: 48px;
     height: 48px;
+    flex-shrink: 0;
     background: var(--yellow);
     color: #111;
     border-radius: 14px;
@@ -59,10 +64,15 @@ header {
     font-size: 25px;
 }
 
+.header-text {
+    min-width: 0;
+}
+
 header h1 {
     font-size: 22px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    line-height: 1.2;
 }
 
 header p {
@@ -70,7 +80,6 @@ header p {
     color: var(--muted);
     margin-top: 4px;
 }
-
 
 /* CALCULATOR */
 
@@ -134,8 +143,48 @@ header p {
     font-weight: 800;
 }
 
+/* MODURI */
 
-/* BUTTON */
+.mode-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.mode-button {
+    min-width: 0;
+    padding: 14px 5px;
+    border: 1px solid #444;
+    border-radius: 11px;
+    background: #292929;
+    color: #cccccc;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mode-button:hover {
+    border-color: var(--yellow);
+}
+
+.mode-button.active {
+    background: var(--yellow);
+    color: #111111;
+    border-color: var(--yellow);
+}
+
+.mode-button:active {
+    transform: scale(0.97);
+}
+
+.mode-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* BUTON GENERARE */
 
 #generateButton {
     width: 100%;
@@ -160,6 +209,36 @@ header p {
     cursor: wait;
 }
 
+/* NAVIGARE INVENTAR */
+
+.inventory-link,
+.back-calculator-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #444;
+    border-radius: 12px;
+    background: #252525;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.inventory-link:hover,
+.back-calculator-link:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.inventory-link:active,
+.back-calculator-link:active {
+    transform: scale(0.98);
+}
 
 /* RESULTS */
 
@@ -208,8 +287,7 @@ header p {
     color: #ffaaaa;
 }
 
-
-/* COMBINATION CARD */
+/* BONURI */
 
 .combination {
     background: var(--card);
@@ -291,7 +369,6 @@ header p {
     font-size: 11px;
 }
 
-
 /* LOADING */
 
 .loading {
@@ -300,7 +377,6 @@ header p {
     color: var(--yellow);
     font-size: 14px;
 }
-
 
 /* FOOTER */
 
@@ -312,20 +388,209 @@ footer {
     letter-spacing: 1.5px;
 }
 
-
 /* HELPERS */
 
 .hidden {
     display: none !important;
 }
 
+/* =====================================
+   INVENTAR
+===================================== */
 
-/* MOBILE */
+.inventory-page .app {
+    max-width: 700px;
+}
 
-@media (max-width: 400px) {
+.inventory-intro {
+    margin-bottom: 20px;
+}
+
+.inventory-intro h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.inventory-intro p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.inventory-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.inventory-actions button {
+    min-height: 46px;
+    padding: 10px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.clear-button {
+    border: 1px solid #454545;
+    background: #252525;
+    color: white;
+}
+
+.clear-button:hover {
+    background: #333;
+}
+
+.copy-inventory-button {
+    border: none;
+    background: var(--yellow);
+    color: #111;
+}
+
+.copy-inventory-button:hover {
+    filter: brightness(1.08);
+}
+
+.inventory-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.inventory-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.inventory-group {
+    width: 100%;
+    min-width: 0;
+    padding: 17px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.inventory-group-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 13px;
+    margin-bottom: 3px;
+    border-bottom: 1px solid #383838;
+}
+
+.inventory-group-heading h3 {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.group-progress {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.inventory-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.inventory-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 42%);
+    align-items: center;
+    gap: 14px;
+    min-height: 49px;
+    padding: 6px 0;
+    border-bottom: 1px solid #303030;
+}
+
+.inventory-field:last-child {
+    border-bottom: none;
+}
+
+.inventory-field label {
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #eeeeee;
+    line-height: 1.35;
+}
+
+.inventory-field input {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid #414141;
+    border-radius: 8px;
+    outline: none;
+    background: #141414;
+    color: white;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.inventory-field input::placeholder {
+    color: #777;
+}
+
+.inventory-field input:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px #f5bd3520;
+}
+
+.inventory-field input.has-value {
+    border-color: #80651f;
+    background: #211d12;
+}
+
+.inventory-status {
+    min-height: 20px;
+    padding-top: 10px;
+    color: var(--green);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.inventory-note {
+    margin-top: 12px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
 
     .app {
         padding: 14px 12px 25px;
+    }
+
+    header {
+        gap: 10px;
+        padding: 10px 3px 18px;
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        width: 43px;
+        height: 43px;
+        font-size: 22px;
+    }
+
+    header h1 {
+        font-size: clamp(15px, 4vw, 19px);
+        letter-spacing: 0.3px;
     }
 
     .calculator {
@@ -334,6 +599,15 @@ footer {
 
     .input-wrapper input {
         font-size: 28px;
+    }
+
+    .mode-buttons {
+        gap: 6px;
+    }
+
+    .mode-button {
+        font-size: 11px;
+        padding: 13px 3px;
     }
 
     .combination {
@@ -348,61 +622,56 @@ footer {
         font-size: 19px;
     }
 
-}
-
-/* ============================================
-   MODURI DE GENERARE
-   ============================================ */
-
-.mode-buttons {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 9px;
-    margin-top: 18px;
-}
-
-.mode-button {
-    min-width: 0;
-    padding: 14px 5px;
-    border: 1px solid #444;
-    border-radius: 11px;
-    background: #292929;
-    color: #cccccc;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.mode-button:hover {
-    border-color: var(--yellow);
-}
-
-.mode-button.active {
-    background: var(--yellow);
-    color: #111111;
-    border-color: var(--yellow);
-}
-
-.mode-button:active {
-    transform: scale(0.96);
-}
-
-.mode-button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
-
-@media (max-width: 400px) {
-
-    .mode-buttons {
-        gap: 6px;
+    .inventory-page .app {
+        padding: 14px 10px 25px;
     }
 
-    .mode-button {
+    .inventory-intro h2 {
+        font-size: 19px;
+    }
+
+    .inventory-group {
+        padding: 13px 12px;
+    }
+
+    .inventory-field {
+        grid-template-columns: minmax(0, 1fr) minmax(110px, 43%);
+        gap: 9px;
+        min-height: 47px;
+    }
+
+    .inventory-field label {
+        font-size: 12px;
+    }
+
+    .inventory-field input {
+        height: 35px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+
+    .inventory-actions {
+        gap: 8px;
+    }
+
+    .inventory-actions button {
         font-size: 11px;
-        padding: 13px 3px;
+        padding: 8px 5px;
+    }
+}
+
+@media (max-width: 350px) {
+
+    .inventory-field {
+        grid-template-columns: minmax(0, 1fr) 105px;
+        gap: 7px;
     }
 
+    .inventory-field label {
+        font-size: 11px;
+    }
+
+    .inventory-group {
+        padding: 12px 9px;
+    }
 }
