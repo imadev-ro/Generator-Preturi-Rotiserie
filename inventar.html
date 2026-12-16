@@ -415,33 +415,46 @@ function buildWhatsAppText() {
                 const text = buildWhatsAppText();
 
                 if (!text) {
-
                     showStatus(
                         "Completează cel puțin un produs înainte de copiere."
                     );
-
                     return;
-
                 }
 
                 const button = document.getElementById(
                     "copyInventoryWhatsApp"
                 );
 
+                const originalButtonText = "📋 Copiază lista WhatsApp";
+
+                clearTimeout(button.copyResetTimer);
+
                 button.disabled = true;
                 button.textContent = "Se copiază...";
+                button.classList.remove("copied");
 
                 try {
 
                     await copyText(text);
 
+                    button.textContent = "✓ Copiat!";
+                    button.classList.add("copied");
+
                     showStatus(
                         "Lista a fost copiată. O poți lipi direct în WhatsApp."
                     );
 
+                    button.copyResetTimer = setTimeout(() => {
+                        button.textContent = originalButtonText;
+                        button.classList.remove("copied");
+                    }, 2500);
+
                 } catch (error) {
 
                     console.error(error);
+
+                    button.textContent = originalButtonText;
+                    button.classList.remove("copied");
 
                     showStatus(
                         "Copierea nu a reușit. Încearcă din nou."
@@ -450,12 +463,10 @@ function buildWhatsAppText() {
                 } finally {
 
                     button.disabled = false;
-                    button.textContent = "📋 Copiază lista WhatsApp";
 
                 }
 
             });
-
         /* ȘTERGERE MANUALĂ */
 
         document
