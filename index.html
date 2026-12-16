@@ -1,14 +1,17 @@
 
 <!DOCTYPE html>
 <html lang="ro">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
 
     <title>La Calu – Marcare numerar</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="app">
@@ -37,6 +40,7 @@
                         id="amount"
                         placeholder="Ex: 172"
                         min="1"
+                        max="10000"
                         step="1"
                         inputmode="numeric"
                     >
@@ -47,33 +51,40 @@
 
                 <div class="mode-buttons">
 
-                    <button class="mode-button active"
-                            data-mode="food">
+                    <button
+                        class="mode-button active"
+                        data-mode="food"
+                        type="button">
                         🍗 Mâncare
                     </button>
 
-                    <button class="mode-button"
-                            data-mode="drinks">
+                    <button
+                        class="mode-button"
+                        data-mode="drinks"
+                        type="button">
                         🥤 Băuturi
                     </button>
 
-                    <button class="mode-button"
-                            data-mode="combined">
-                       Mâncare + băuturi  🍗🥤 
+                    <button
+                        class="mode-button"
+                        data-mode="combined"
+                        type="button">
+                        Mâncare + băuturi 🍗🥤
                     </button>
 
                 </div>
 
             </section>
 
+            <a href="inventar.html" class="inventory-link">
+                📦 Inventar alimente
+            </a>
+
             <section id="results" class="results hidden">
 
                 <div class="results-header">
-
                     <h2>Variante de bon</h2>
-
                     <span id="count">0</span>
-
                 </div>
 
                 <div id="message"></div>
@@ -85,7 +96,7 @@
         </main>
 
         <footer>
-            LA CALU · GRILL & ROTISSERIE
+            LA CALU · GRILL &amp; ROTISSERIE
         </footer>
 
     </div>
