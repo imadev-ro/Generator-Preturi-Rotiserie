@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>La Calu – Inventar alimente</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="inventory-page">
+
+    <div class="app">
+
+        <header>
+            <div class="logo">📦</div>
+
+            <div class="header-text">
+                <h1>RotiserieGrill La Calu' Drăgănești</h1>
+                <p>Inventar alimente</p>
+            </div>
+        </header>
+
+        <main>
+
+            <section class="inventory-intro">
+                <h2>Inventar alimente</h2>
+
+                <p>
+                    Completează cantitatea sau observațiile în dreptul fiecărui produs.
+                    Lista va fi aranjată în două coloane când o copiezi în WhatsApp.
+                </p>
+            </section>
+
+            <div class="inventory-actions">
+
+                <button
+                    class="clear-button"
+                    id="clearInventory"
+                    type="button">
+                    Șterge valorile
+                </button>
+
+                <button
+                    class="copy-inventory-button"
+                    id="copyInventoryWhatsApp"
+                    type="button">
+                    📋 Copiază lista WhatsApp
+                </button>
+
+            </div>
+
+            <div
+                class="inventory-groups"
+                id="inventoryGroups">
+            </div>
+
+            <p class="inventory-note">
+                La fiecare accesare a paginii, inventarul începe gol.
+            </p>
+
+            <div
+                class="inventory-status"
+                id="inventoryStatus"
+                role="status"
+                aria-live="polite">
+            </div>
+
+            <a href="index.html" class="back-calculator-link">
+                ← Înapoi la calculator
+            </a>
+
+        </main>
+
+        <footer>
+            LA CALU · GRILL &amp; ROTISSERIE
+        </footer>
+
+    </div>
+
+    <script>
+
+    (() => {
+
+        "use strict";
+
+        const groups = [
+
+            {
+                title: "Carne și preparate",
+                emoji: "🥩",
+                products: [
+                    "Pui",
+                    "Ciolan",
+                    "Ceafă",
+                    "Pulpă",
+                    "Mici",
+                    "Cârnați",
+                    "Burger",
+                    "Șnițel",
+                    "Aripioare",
+                    "Strips",
+                    "Nuggets"
+                ]
+            },
+
+            {
+                title: "Cartofi și panificație",
+                emoji: "🥔",
+                products: [
+                    "Cartofi",
+                    "Chifle pentru burger",
+                    "Chifle pentru sandviș",
+                    "Pâine feliată"
+                ]
+            },
+
+            {
+                title: "Ingrediente și lactate",
+                emoji: "🥛",
+                products: [
+                    "Ulei",
+                    "Oțet",
+                    "Varză",
+                    "Morcovi",
+                    "Ouă",
+                    "Lapte",
+                    "Brânză",
+                    "Banane",
+                    "Smântână",
+                    "Usturoi"
+                ]
+            },
+
+            {
+                title: "Sosuri și dulcețuri",
+                emoji: "🫙",
+                products: [
+                    "Dulceață de vișine",
+                    "Dulceață de prune",
+                    "Dulceață de afine",
+                    "Dulceață de căpșuni",
+                    "Ketchup",
+                    "Maioneză",
+                    "Maioneză cu usturoi",
+                    "Muștar",
+                    "Castraveți",
+                    "Murături",
+                    "Nutella"
+                ]
+            },
+
+            {
+                title: "Alte produse",
+                emoji: "☕",
+                products: [
+                    "Cafea",
+                    "Papanași"
+                ]
+            }
+
+        ];
+
+        const groupsContainer =
+            document.getElementById("inventoryGroups");
+
+        const statusElement =
+            document.getElementById("inventoryStatus");
+
+        const values = {};
+
+        /* STATUS */
+
+        function showStatus(message) {
+
+            statusElement.textContent = message;
+
+            clearTimeout(showStatus.timer);
+
+            showStatus.timer = setTimeout(() => {
+                statusElement.textContent = "";
+            }, 3500);
+
+        }
+
+        /* PROGRES */
+
+        function updateProgress() {
+
+            groups.forEach((group, index) => {
+
+                const completed = group.products.filter(product => {
+                    return String(values[product] || "").trim() !== "";
+                }).length;
+
+                const counter = document.getElementById(
+                    "progress-" + index
+                );
+
+                if (counter) {
+                    counter.textContent =
+                        completed + "/" + group.products.length;
+                }
+
+            });
+
+        }
+
+        /* GENERARE CÂMPURI */
+
+        function renderInventory() {
+
+            groupsContainer.innerHTML = "";
+
+            groups.forEach((group, groupIndex) => {
+
+                const section = document.createElement("section");
+                section.className = "inventory-group";
+
+                const heading = document.createElement("div");
+                heading.className = "inventory-group-heading";
+
+                const title = document.createElement("h3");
+                title.textContent = group.emoji + " " + group.title;
+
+                const progress = document.createElement("span");
+                progress.className = "group-progress";
+                progress.id = "progress-" + groupIndex;
+
+                heading.append(title, progress);
+
+                const items = document.createElement("div");
+                items.className = "inventory-items";
+
+                group.products.forEach((product, productIndex) => {
+
+                    const field = document.createElement("div");
+                    field.className = "inventory-field";
+
+                    const label = document.createElement("label");
+
+                    const inputId =
+                        "inventory-" + groupIndex + "-" + productIndex;
+
+                    label.htmlFor = inputId;
+                    label.textContent = product;
+
+                    const input = document.createElement("input");
+
+                    input.type = "text";
+                    input.id = inputId;
+                    input.autocomplete = "off";
+                    input.placeholder = "Cantitate";
+
+                    input.addEventListener("input", () => {
+
+                        values[product] = input.value;
+
+                        input.classList.toggle(
+                            "has-value",
+                            input.value.trim() !== ""
+                        );
+
+                        updateProgress();
+
+                    });
+
+                    field.append(label, input);
+                    items.appendChild(field);
+
+                });
+
+                section.append(heading, items);
+                groupsContainer.appendChild(section);
+
+            });
+
+            updateProgress();
+
+        }
+
+        /* RESETARE */
+
+        function resetInventory() {
+
+            Object.keys(values).forEach(key => {
+                delete values[key];
+            });
+
+            groupsContainer
+                .querySelectorAll("input")
+                .forEach(input => {
+                    input.value = "";
+                    input.classList.remove("has-value");
+                });
+
+            updateProgress();
+
+        }
+
+        /*
+         * DENUMIRI MAI SCURTE ÎN MESAJ
+         * pentru a păstra coloanele cât mai compacte.
+         */
+
+        const shortNames = {
+            "Chifle pentru burger": "Chifle burger",
+            "Chifle pentru sandviș": "Chifle sandviș",
+            "Pâine feliată": "Pâine feliată",
+            "Dulceață de vișine": "Dulceață vișine",
+            "Dulceață de prune": "Dulceață prune",
+            "Dulceață de afine": "Dulceață afine",
+            "Dulceață de căpșuni": "Dulceață căpșuni",
+            "Maioneză cu usturoi": "Maioneză usturoi"
+        };
+
+        function getShortName(product) {
+            return shortNames[product] || product;
+        }
+
+        /*
+         * FORMAT DOUĂ COLOANE
+         *
+         * Se folosește monospace prin blocul de cod WhatsApp,
+         * astfel încât distanțele dintre coloane să rămână fixe.
+         */
+
+function buildWhatsAppText() {
+    const date = new Date().toLocaleDateString("ro-RO", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    const lines = [
+        "*ROTISERIEGRILL LA CALU'*",
+        "📦 *INVENTAR ALIMENTE*",
+        "📅 " + date,
+        ""
+    ];
+
+    let totalProducts = 0;
+
+    groups.forEach(group => {
+        const completed = group.products
+            .filter(product => String(values[product] || "").trim() !== "")
+            .map(product => ({
+                name: getShortName(product),
+                value: String(values[product]).trim()
+            }));
+
+        if (completed.length === 0) return;
+
+        lines.push(group.emoji + " *" + group.title.toUpperCase() + "*");
+
+        completed.forEach(product => {
+            lines.push(product.name + " = " + product.value);
+            totalProducts++;
+        });
+
+        lines.push("");
+    });
+
+    if (totalProducts === 0) return null;
+
+    lines.push("━━━━━━━━━━━━━━━━━━");
+    lines.push("Produse completate: *" + totalProducts + "*");
+
+    return lines.join("\n");
+}
+
+        /* COPIERE */
+
+        async function copyText(text) {
+
+            if (navigator.clipboard && window.isSecureContext) {
+
+                await navigator.clipboard.writeText(text);
+                return;
+
+            }
+
+            const textarea = document.createElement("textarea");
+
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+            textarea.style.top = "0";
+
+            document.body.appendChild(textarea);
+
+            textarea.focus();
+            textarea.select();
+
+            const successful = document.execCommand("copy");
+
+            textarea.remove();
+
+            if (!successful) {
+                throw new Error("Copierea nu a reușit.");
+            }
+
+        }
+
+        /* BUTON COPIERE WHATSAPP */
+
+        document
+            .getElementById("copyInventoryWhatsApp")
+            .addEventListener("click", async () => {
+
+                const text = buildWhatsAppText();
+
+                if (!text) {
+
+                    showStatus(
+                        "Completează cel puțin un produs înainte de copiere."
+                    );
+
+                    return;
+
+                }
+
+                const button = document.getElementById(
+                    "copyInventoryWhatsApp"
+                );
+
+                button.disabled = true;
+                button.textContent = "Se copiază...";
+
+                try {
+
+                    await copyText(text);
+
+                    showStatus(
+                        "Lista a fost copiată. O poți lipi direct în WhatsApp."
+                    );
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    showStatus(
+                        "Copierea nu a reușit. Încearcă din nou."
+                    );
+
+                } finally {
+
+                    button.disabled = false;
+                    button.textContent = "📋 Copiază lista WhatsApp";
+
+                }
+
+            });
+
+        /* ȘTERGERE MANUALĂ */
+
+        document
+            .getElementById("clearInventory")
+            .addEventListener("click", () => {
+
+                const confirmed = window.confirm(
+                    "Sigur vrei să ștergi toate valorile completate?"
+                );
+
+                if (!confirmed) {
+                    return;
+                }
+
+                resetInventory();
+
+                showStatus("Toate valorile au fost șterse.");
+
+            });
+
+        /* INIȚIALIZARE */
+
+        renderInventory();
+
+        /*
+         * La revenirea din cache, câmpurile se golesc din nou.
+         */
+
+        window.addEventListener("pageshow", event => {
+
+            if (event.persisted) {
+                resetInventory();
+            }
+
+        });
+
+    })();
+
+    </script>
+
+</body>
+</html>
