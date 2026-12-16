@@ -675,3 +675,9 @@ footer {
         padding: 12px 9px;
     }
 }
+/* Previne zoom-ul automat la selectarea câmpurilor de inventar */
+.inventory-field input,
+.inventory-field textarea,
+.inventory-field select {
+    font-size: 16px !important;
+}
