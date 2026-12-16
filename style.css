@@ -681,3 +681,9 @@ footer {
 .inventory-field select {
     font-size: 16px !important;
 }
+/* Confirmare copiere inventar */
+.copy-inventory-button.copied {
+    background: #238b57 !important;
+    border-color: #238b57 !important;
+    color: #ffffff !important;
+}
